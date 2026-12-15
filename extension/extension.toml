@@ -1,0 +1,14 @@
+id = "probejs"
+name = "ProbeJS"
+version = "0.1.0"
+schema_version = 1
+authors = ["ProbeJS Zed contributors"]
+description = "KubeJS script support for ProbeJS workspaces"
+
+[language_servers.probejs]
+name = "ProbeJS"
+languages = ["JavaScript"]
+
+[lib]
+kind = "Rust"
+version = "0.7.0"
