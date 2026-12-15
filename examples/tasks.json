@@ -1,0 +1,65 @@
+[
+  {
+    "label": "ProbeJS \u00b7 Reload saved scripts for this side",
+    "command": "if [ -x /app/bin/host-spawn ]; then set -- /app/bin/host-spawn; else set --; fi\n\"$@\" \"$PROBEJS_EXE\" cli \"$ZED_WORKTREE_ROOT\" reload \"$ZED_FILE\"",
+    "env": {
+      "PROBEJS_EXE": "/path/to/probejs-zed"
+    },
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "ProbeJS \u00b7 Show game errors and warnings",
+    "command": "if [ -x /app/bin/host-spawn ]; then set -- /app/bin/host-spawn; else set --; fi\n\"$@\" \"$PROBEJS_EXE\" cli \"$ZED_WORKTREE_ROOT\" diagnostics \"$ZED_FILE\"",
+    "env": {
+      "PROBEJS_EXE": "/path/to/probejs-zed"
+    },
+    "reveal": "always",
+    "hide": "never"
+  },
+  {
+    "label": "ProbeJS \u00b7 Copy registry IDs as an array",
+    "command": "if [ -x /app/bin/host-spawn ]; then set -- /app/bin/host-spawn; else set --; fi\n\"$@\" env PROBEJS_COPY=1 \"$PROBEJS_EXE\" cli \"$ZED_WORKTREE_ROOT\" array",
+    "env": {
+      "PROBEJS_EXE": "/path/to/probejs-zed"
+    },
+    "reveal": "always",
+    "hide": "on_success"
+  },
+  {
+    "label": "ProbeJS \u00b7 Copy combined tag members",
+    "command": "if [ -x /app/bin/host-spawn ]; then set -- /app/bin/host-spawn; else set --; fi\n\"$@\" env PROBEJS_COPY=1 \"$PROBEJS_EXE\" cli \"$ZED_WORKTREE_ROOT\" tags",
+    "env": {
+      "PROBEJS_EXE": "/path/to/probejs-zed"
+    },
+    "reveal": "always",
+    "hide": "on_success"
+  },
+  {
+    "label": "ProbeJS \u00b7 Copy recipe JSON",
+    "command": "if [ -x /app/bin/host-spawn ]; then set -- /app/bin/host-spawn; else set --; fi\n\"$@\" env PROBEJS_COPY=1 \"$PROBEJS_EXE\" cli \"$ZED_WORKTREE_ROOT\" recipe",
+    "env": {
+      "PROBEJS_EXE": "/path/to/probejs-zed"
+    },
+    "reveal": "always",
+    "hide": "on_success"
+  },
+  {
+    "label": "ProbeJS \u00b7 Copy untranslated entries",
+    "command": "if [ -x /app/bin/host-spawn ]; then set -- /app/bin/host-spawn; else set --; fi\n\"$@\" env PROBEJS_COPY=1 \"$PROBEJS_EXE\" cli \"$ZED_WORKTREE_ROOT\" missing-lang",
+    "env": {
+      "PROBEJS_EXE": "/path/to/probejs-zed"
+    },
+    "reveal": "always",
+    "hide": "on_success"
+  },
+  {
+    "label": "ProbeJS \u00b7 Copy next Kubedex item highlight",
+    "command": "if [ -x /app/bin/host-spawn ]; then set -- /app/bin/host-spawn; else set --; fi\n\"$@\" env PROBEJS_COPY=1 \"$PROBEJS_EXE\" cli \"$ZED_WORKTREE_ROOT\" kubedex",
+    "env": {
+      "PROBEJS_EXE": "/path/to/probejs-zed"
+    },
+    "reveal": "always",
+    "hide": "on_success"
+  }
+]

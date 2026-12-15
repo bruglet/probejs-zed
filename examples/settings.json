@@ -1,0 +1,26 @@
+{
+  "lsp": {
+    "probejs": {
+      "binary": {
+        "path": "/path/to/probejs-zed"
+      }
+    }
+  },
+  "languages": {
+    "JavaScript": {
+      "language_servers": [
+        "probejs",
+        "..."
+      ]
+    }
+  },
+  "context_servers": {
+    "probejs": {
+      "command": "/path/to/probejs-zed",
+      "args": [
+        "mcp",
+        "/path/to/minecraft"
+      ]
+    }
+  }
+}
