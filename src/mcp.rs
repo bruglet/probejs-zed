@@ -199,7 +199,8 @@ fn call(g: &mut Game, name: &str, a: &V) -> Result<V> {
                 let path = env::current_exe()
                     .ok()?
                     .parent()?
-                    .join("typescript/lib/tsgo");
+                    .join("typescript/lib")
+                    .join(format!("tsgo{}", env::consts::EXE_SUFFIX));
                 path.is_file().then(|| path.to_string_lossy().into_owned())
             });
             for compiler in [configured.as_deref().unwrap_or("tsgo"), "tsc"] {

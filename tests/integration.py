@@ -3,7 +3,7 @@ import json, os, subprocess, tempfile, threading, time, statistics, shutil
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-binary = Path(os.getenv("PROBEJS_BIN","target/release/probejs-zed")).resolve()
+binary = Path(os.getenv("PROBEJS_BIN","target/release/probejs-zed.exe" if os.name=="nt" else "target/release/probejs-zed")).resolve()
 calls = []
 blocked = threading.Event()
 release = threading.Event()

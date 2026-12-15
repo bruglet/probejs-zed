@@ -195,7 +195,8 @@ impl Game {
                     .ok()
                     .and_then(Path::to_str)
                     .and_then(|s| s.strip_suffix(".json"))
-                    && let Some((ns, name)) = s.split_once("/recipe/")
+                    && let normalized = s.replace(std::path::MAIN_SEPARATOR, "/")
+                    && let Some((ns, name)) = normalized.split_once("/recipe/")
                     && !ns.contains('/')
                 {
                     ids.push(format!("{ns}:{name}"))

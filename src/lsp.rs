@@ -265,6 +265,8 @@ pub fn serve(game: Game) -> Result<()> {
                 if let Ok(url) = Url::parse(uri)
                     && let Ok(path) = url.to_file_path()
                     && path.extension().is_some_and(|s| s == "js")
+                    // Windows canonical paths carry a verbatim prefix absent in file URIs.
+                    && let Some(path) = if cfg!(windows) {path.canonicalize().ok()}else{Some(path)}
                     && ["server", "client", "startup"]
                         .iter()
                         .any(|s| path.starts_with(root.join(format!("kubejs/{s}_scripts"))))

@@ -188,10 +188,22 @@ pub fn run(mut g: Game, task: &str, file: Option<String>) -> Result<()> {
     };
     let text = serde_json::to_string_pretty(&value)?;
     if env::var_os("PROBEJS_COPY").is_some() {
-        let mut child = Command::new("wl-copy")
-            .stdin(Stdio::piped())
-            .spawn()
-            .context("Install wl-clipboard or omit PROBEJS_COPY")?;
+        #[cfg(windows)]
+        let mut clipboard = Command::new("powershell.exe");
+        #[cfg(windows)]
+        clipboard.args(["-NoProfile","-NonInteractive","-Command",
+            "[Console]::InputEncoding=[Text.Encoding]::UTF8; Set-Clipboard -Value ([Console]::In.ReadToEnd())"]);
+        #[cfg(not(windows))]
+        let mut clipboard = if env::var_os("WAYLAND_DISPLAY").is_some() {
+            Command::new("wl-copy")
+        } else {
+            let mut cmd = Command::new("xclip");
+            cmd.args(["-selection", "clipboard"]);
+            cmd
+        };
+        let mut child = clipboard.stdin(Stdio::piped()).spawn().context(
+            "Clipboard program unavailable. Run without PROBEJS_COPY to print the result",
+        )?;
         child.stdin.take().unwrap().write_all(text.as_bytes())?;
         ensure!(child.wait()?.success(), "Clipboard failed");
         eprintln!("Copied. Paste into your editor.")
