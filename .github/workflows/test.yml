@@ -1,0 +1,29 @@
+name: Native integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable --no-self-update
+      - run: rustup target add wasm32-wasip2
+      - run: cargo build --locked --release --manifest-path extension/Cargo.toml --target wasm32-wasip2
+      - run: cargo build --locked --release
+      - run: npm install --prefix .build --ignore-scripts --no-audit --no-fund @typescript/native-preview@7.0.0-dev.20260707.2
+      - name: Run protocol suite with native TypeScript
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, pathlib, runpy
+          paths = pathlib.Path(".build/node_modules/@typescript").glob("native-preview-*/lib/tsgo*")
+          compiler = next(p for p in paths if p.name in ("tsgo", "tsgo.exe"))
+          os.environ["PROBEJS_TSGO"] = str(compiler.resolve())
+          runpy.run_path("tests/integration.py")
+          PY
