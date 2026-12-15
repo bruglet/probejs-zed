@@ -213,7 +213,7 @@ fn call(g: &mut Game, name: &str, a: &V) -> Result<V> {
                         "--checkJs",
                         "-p",
                     ])
-                    .arg(&path)
+                    .arg(path.strip_prefix(&g.root)?)
                     .current_dir(&g.root)
                     .output();
                 match output {
